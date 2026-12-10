@@ -49,7 +49,9 @@ use Simtabi\Laranail\DBConsole\Tests\Fixtures\FixedOperatorAssurance;
 uses()->group('live-pgsql');
 
 // Generated per run: a fixed role password here is a credential in the source.
-defined('LIVE_PG_PASSWORD') || define('LIVE_PG_PASSWORD', testPassword(24));
+if (! defined('LIVE_PG_PASSWORD')) {
+    define('LIVE_PG_PASSWORD', testPassword(24));
+}
 
 function livePg(string $variable, string $default = ''): string
 {

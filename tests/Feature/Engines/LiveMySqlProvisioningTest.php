@@ -52,7 +52,9 @@ use Simtabi\Laranail\DbTools\Backup\Contracts\BackupManagerInterface;
 uses()->group('live-mysql');
 
 // Generated per run: a fixed account password here is a credential in the source.
-defined('LIVE_MY_PASSWORD') || define('LIVE_MY_PASSWORD', testPassword(24));
+if (! defined('LIVE_MY_PASSWORD')) {
+    define('LIVE_MY_PASSWORD', testPassword(24));
+}
 
 // TEST-NET-3: a host no runner connects from, so an account scoped to it
 // exists but cannot log in.
