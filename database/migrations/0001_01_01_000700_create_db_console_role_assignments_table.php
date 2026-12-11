@@ -15,16 +15,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $this->schema()->create($this->table('role_assignments'), function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->ulidMorphs('assignee');            // user now, team later (indexes assignee_type+id)
-            $table->string('role');
-            $table->string('scope_type');              // global|server|database
-            $table->string('scope_ref')->nullable();   // null|server|server/pattern
-            $table->timestamps();
+        // Created only when absent, so running this twice, or on a database that already has the table, is safe.
+        if (! $this->schema()->hasTable($this->table('role_assignments'))) {
+            $this->schema()->create($this->table('role_assignments'), function (Blueprint $table): void {
+                $table->ulid('id')->primary();
+                $table->ulidMorphs('assignee');            // user now, team later (indexes assignee_type+id)
+                $table->string('role');
+                $table->string('scope_type');              // global|server|database
+                $table->string('scope_ref')->nullable();   // null|server|server/pattern
+                $table->timestamps();
 
-            $table->unique(['assignee_type', 'assignee_id', 'role', 'scope_type', 'scope_ref'], 'db_console_assignment_unique');
-        });
+                $table->unique(['assignee_type', 'assignee_id', 'role', 'scope_type', 'scope_ref'], 'db_console_assignment_unique');
+            });
+        }
     }
 
     public function down(): void
