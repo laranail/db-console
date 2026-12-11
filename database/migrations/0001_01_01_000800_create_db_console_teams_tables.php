@@ -16,22 +16,27 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Created only when absent, so running this twice, or on a database that already has the table, is safe.
         if (! $this->teamsEnabled()) {
             return;
         }
 
-        $this->schema()->create($this->table('teams'), function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->string('name')->unique();
-            $table->timestamps();
-        });
+        if (! $this->schema()->hasTable($this->table('teams'))) {
+            $this->schema()->create($this->table('teams'), function (Blueprint $table): void {
+                $table->ulid('id')->primary();
+                $table->string('name')->unique();
+                $table->timestamps();
+            });
+        }
 
-        $this->schema()->create($this->table('team_user'), function (Blueprint $table): void {
-            $table->ulid('team_id');
-            $table->string('user_id');
-            $table->primary(['team_id', 'user_id']);
-            $table->index('user_id');
-        });
+        if (! $this->schema()->hasTable($this->table('team_user'))) {
+            $this->schema()->create($this->table('team_user'), function (Blueprint $table): void {
+                $table->ulid('team_id');
+                $table->string('user_id');
+                $table->primary(['team_id', 'user_id']);
+                $table->index('user_id');
+            });
+        }
     }
 
     public function down(): void

@@ -15,20 +15,23 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $this->schema()->create($this->table(), function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->string('name')->unique();
-            $table->string('engine');
-            $table->text('host')->nullable();          // encrypted at rest
-            $table->unsignedInteger('port')->nullable();
-            $table->string('label')->nullable();
-            $table->string('connection_ref');          // config key, never the secret
-            $table->boolean('is_managed')->default(true);
-            $table->unsignedInteger('version')->default(1);
-            $table->ulid('created_by')->nullable();
-            $table->ulid('updated_by')->nullable();
-            $table->timestamps();
-        });
+        // Created only when absent, so running this twice, or on a database that already has the table, is safe.
+        if (! $this->schema()->hasTable($this->table())) {
+            $this->schema()->create($this->table(), function (Blueprint $table): void {
+                $table->ulid('id')->primary();
+                $table->string('name')->unique();
+                $table->string('engine');
+                $table->text('host')->nullable();          // encrypted at rest
+                $table->unsignedInteger('port')->nullable();
+                $table->string('label')->nullable();
+                $table->string('connection_ref');          // config key, never the secret
+                $table->boolean('is_managed')->default(true);
+                $table->unsignedInteger('version')->default(1);
+                $table->ulid('created_by')->nullable();
+                $table->ulid('updated_by')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     public function down(): void

@@ -17,30 +17,37 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Created only when absent, so running this twice, or on a database that already has the table, is safe.
         if (! $this->builtin()) {
             return;
         }
 
-        $this->schema()->create($this->table('roles'), function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->string('name')->unique();
-            $table->string('label')->nullable();
-            $table->boolean('is_shipped')->default(false);
-            $table->timestamps();
-        });
+        if (! $this->schema()->hasTable($this->table('roles'))) {
+            $this->schema()->create($this->table('roles'), function (Blueprint $table): void {
+                $table->ulid('id')->primary();
+                $table->string('name')->unique();
+                $table->string('label')->nullable();
+                $table->boolean('is_shipped')->default(false);
+                $table->timestamps();
+            });
+        }
 
-        $this->schema()->create($this->table('permissions'), function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->string('name')->unique();
-            $table->timestamps();
-        });
+        if (! $this->schema()->hasTable($this->table('permissions'))) {
+            $this->schema()->create($this->table('permissions'), function (Blueprint $table): void {
+                $table->ulid('id')->primary();
+                $table->string('name')->unique();
+                $table->timestamps();
+            });
+        }
 
-        $this->schema()->create($this->table('role_permission'), function (Blueprint $table): void {
-            $table->ulid('role_id');
-            $table->ulid('permission_id');
-            $table->primary(['role_id', 'permission_id']);
-            $table->index('permission_id');
-        });
+        if (! $this->schema()->hasTable($this->table('role_permission'))) {
+            $this->schema()->create($this->table('role_permission'), function (Blueprint $table): void {
+                $table->ulid('role_id');
+                $table->ulid('permission_id');
+                $table->primary(['role_id', 'permission_id']);
+                $table->index('permission_id');
+            });
+        }
     }
 
     public function down(): void

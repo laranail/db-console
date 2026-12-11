@@ -19,11 +19,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $this->schema()->create($this->table(), function (Blueprint $table): void {
-            $table->string('ref')->primary();
-            $table->text('payload');
-            $table->timestamps();
-        });
+        // Created only when absent, so running this twice, or on a database that already has the table, is safe.
+        if (! $this->schema()->hasTable($this->table())) {
+            $this->schema()->create($this->table(), function (Blueprint $table): void {
+                $table->string('ref')->primary();
+                $table->text('payload');
+                $table->timestamps();
+            });
+        }
     }
 
     public function down(): void

@@ -16,24 +16,27 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $this->schema()->create($this->table(), function (Blueprint $table): void {
-            $table->ulid('id')->primary();
-            $table->nullableUlidMorphs('actor');
-            $table->string('action');
-            $table->string('target')->nullable();
-            $table->string('server');
-            $table->string('engine')->nullable();
-            $table->string('outcome');
-            $table->text('sanitized_message')->nullable();
-            $table->string('ip', 45)->nullable();
-            $table->string('previous_hash', 64)->nullable();
-            $table->string('hash', 64)->nullable();
-            $table->timestamp('created_at')->nullable();
+        // Created only when absent, so running this twice, or on a database that already has the table, is safe.
+        if (! $this->schema()->hasTable($this->table())) {
+            $this->schema()->create($this->table(), function (Blueprint $table): void {
+                $table->ulid('id')->primary();
+                $table->nullableUlidMorphs('actor');
+                $table->string('action');
+                $table->string('target')->nullable();
+                $table->string('server');
+                $table->string('engine')->nullable();
+                $table->string('outcome');
+                $table->text('sanitized_message')->nullable();
+                $table->string('ip', 45)->nullable();
+                $table->string('previous_hash', 64)->nullable();
+                $table->string('hash', 64)->nullable();
+                $table->timestamp('created_at')->nullable();
 
-            $table->index('server');
-            $table->index('action');
-            $table->index('created_at');
-        });
+                $table->index('server');
+                $table->index('action');
+                $table->index('created_at');
+            });
+        }
     }
 
     public function down(): void
