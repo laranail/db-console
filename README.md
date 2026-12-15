@@ -140,7 +140,7 @@ Questions and ideas are welcome in [GitHub Discussions](https://github.com/laran
 
 ## Contributing & security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities per [SECURITY.md](SECURITY.md) (disclosure to `opensource@simtabi.com`), never in a public issue.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities per [SECURITY.md](SECURITY.md) (disclosure to `security@simtabi.com`), never in a public issue.
 
 ## License
 
