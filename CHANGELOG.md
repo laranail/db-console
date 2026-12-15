@@ -17,6 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Each migration creates its tables only when they are missing, so running it twice, or on a database that
   already has them, is safe. File names are unchanged, so nothing runs again.
+
+### Fixed
+
+- The README sent vulnerability reports to `opensource@simtabi.com`, the community inbox. It now names
+  `security@simtabi.com`, the dedicated disclosure address.
+
 ## [0.1.6] - 2026-10-20
 
 ### Changed
