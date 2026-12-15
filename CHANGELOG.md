@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-15
+
 ### Changed -- `laravel/framework` floor raised to 13.46
 
 - `laravel/framework` now requires `^13.46`. Releases from 13.0.0 to 13.45.x are named by security
@@ -671,7 +673,8 @@ Both are removed no earlier than the next minor after 0.1.
 
 Initial public release.
 
-[Unreleased]: https://github.com/laranail/db-console/compare/v0.1.6...HEAD
+[Unreleased]: https://github.com/laranail/db-console/compare/v0.1.7...HEAD
+[0.1.7]: https://github.com/laranail/db-console/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/laranail/db-console/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/laranail/db-console/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/laranail/db-console/compare/v0.1.3...v0.1.4
