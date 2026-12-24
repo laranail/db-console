@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.8] - 2027-01-05
+
+### Changed
+
+- The package's author address is now the community inbox, `opensource@simtabi.com`.
+- The issue form's security link now goes to `security@simtabi.com`, the disclosure address.
+
 ## [0.1.7] - 2026-12-15
 
 ### Changed -- `laravel/framework` floor raised to 13.46
@@ -673,7 +680,8 @@ Both are removed no earlier than the next minor after 0.1.
 
 Initial public release.
 
-[Unreleased]: https://github.com/laranail/db-console/compare/v0.1.7...HEAD
+[Unreleased]: https://github.com/laranail/db-console/compare/v0.1.8...HEAD
+[0.1.8]: https://github.com/laranail/db-console/compare/v0.1.7...v0.1.8
 [0.1.7]: https://github.com/laranail/db-console/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/laranail/db-console/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/laranail/db-console/compare/v0.1.4...v0.1.5
