@@ -5,4 +5,4 @@ contact_links:
     about: Guides, reference, and recipes for laranail/db-console.
   - name: Security disclosure
     url: https://github.com/laranail/db-console/blob/main/SECURITY.md
-    about: Report vulnerabilities privately to opensource@simtabi.com — never in a public issue.
+    about: Report vulnerabilities privately to security@simtabi.com — never in a public issue.

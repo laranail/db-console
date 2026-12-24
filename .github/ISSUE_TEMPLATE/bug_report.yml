@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for reporting. Security issues must NOT be filed here — email
-        opensource@simtabi.com instead (see SECURITY.md).
+        security@simtabi.com instead (see SECURITY.md).
   - type: input
     id: version
     attributes:
